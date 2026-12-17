@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{%- comment -%} templates/Posts/all.php and templates/Blogs/detail.php {%- endcomment -%}
+{%- assign lang = page.lang | default: "de" -%}
+{%- assign t = site.data.strings[lang] -%}
+<div class="category-filter white-header">
+
+    {% include heading.html title=page.title %}
+    {%- if page.show_filter %}
+    <p>{{ t["Nach Kategorie filtern"] }}:</p>
+    {%- for entry in page.blog_filter %}
+        <a {% if entry[0] == "all" %}class="active"{% endif %} href="javascript:void(0);" data-filter="{{ entry[0] }}">{{ entry[1] }}</a>
+    {%- endfor %}
+
+    <div class="sc"></div>
+    {%- endif %}
+    {% include pagination.html %}
+
+</div>
+
+<div class="posts-wrapper">
+    {%- for card in page.cards %}
+    {% include post_card.html card=card %}
+    {%- endfor %}
+
+    <div class="sc"></div>
+
+</div>
+{%- if page.main_blog_url %}
+
+<a class="button button-a" href="{{ page.main_blog_url }}">{{ t["Zum Blog"] }}</a>
+{%- endif %}
+
+<script>
+    window.vowStatic.pageScript = function () {
+        vow.Helper.initPostCategoryFilter();
+    };
+</script>

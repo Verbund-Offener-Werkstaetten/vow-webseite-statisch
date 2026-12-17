@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "name": "Neues",
+        "url": "neues"
+    },
+    {
+        "id": 2,
+        "name": "Medienecho",
+        "url": "medienecho"
+    },
+    {
+        "id": 3,
+        "name": "Presseservice",
+        "url": "presseservice"
+    },
+    {
+        "id": 4,
+        "name": "Publikationen",
+        "url": "publikationen"
+    },
+    {
+        "id": 5,
+        "name": "Ding des Monats",
+        "url": "dingdesmonats"
+    },
+    {
+        "id": 6,
+        "name": "CoWiki",
+        "url": "cowiki"
+    },
+    {
+        "id": 7,
+        "name": "Explore",
+        "url": "explore"
+    },
+    {
+        "id": 8,
+        "name": "Explore Update",
+        "url": "explore-update"
+    }
+]

@@ -1,0 +1,8 @@
+{%- comment -%}
+  templates/element/heading.php. The old site showed the edit icon only to admins and owners;
+  here everyone gets it and the change arrives as a pull request.
+{%- endcomment -%}
+<h1>{{ include.title }}</h1>
+{%- if page.edit_path %}
+<a title="bearbeiten" id="object-edit-icon" href="https://github.com/{{ site.repository }}/edit/{{ site.branch }}/{{ page.edit_path }}"><i class="far fa-edit"></i></a>
+{%- endif %}

@@ -1,0 +1,45 @@
+---
+layout: default
+---
+{%- comment -%} templates/Posts/detail.php {%- endcomment -%}
+{%- assign lang = page.lang | default: "de" -%}
+{%- assign blog = site.data.blogs | where: "url", page.blog | first -%}
+<div class="{% if page.legacy_content %}legacy-content{% endif %}">
+
+    <div class="white-header">
+
+        {% include heading.html title=page.title %}
+
+        <span class="meta">
+            {{ page | vow_post_meta: lang }}
+        </span>
+
+        <div class="sc static-mobile-only"></div>
+
+        <div class="blog">
+            {{ blog.name }}
+        </div>
+
+    </div>
+
+    {%- if page.image %}
+    {%- if page.legacy_content %}
+    <div class="header-image">
+        <img alt="{{ page.image_alt_text | escape }}" title="{{ page.image_alt_text | escape }}" class="post-image" src="{{ page.image }}" />
+    </div>
+    {%- else %}
+    <div class="header-image static-mobile-only">
+        <img alt="{{ page.image_alt_text | escape }}" title="{{ page.image_alt_text | escape }}" class="post-image" src="{{ page.image }}" />
+    </div>
+    <div class="parallax-window static-desktop-only" data-parallax="scroll" data-image-src="{{ page.image }}"></div>
+    {%- endif %}
+    {%- endif %}
+
+    <div class="content-box centered box-shadow">
+        {{ content }}
+        {%- if page.url_extern != "" and page.url_extern %}
+        <br /><a href="{{ page.url_extern }}" target="_blank">Zur Original-Seite dieses Artikels</a>
+        {%- endif %}
+    </div>
+
+</div>

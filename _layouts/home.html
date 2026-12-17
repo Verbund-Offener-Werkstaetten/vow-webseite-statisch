@@ -1,0 +1,52 @@
+---
+layout: default
+---
+{%- comment -%} templates/Pages/home.php {%- endcomment -%}
+{%- assign lang = page.lang | default: "de" -%}
+{%- assign t = site.data.strings[lang] -%}
+{%- assign nav = site.data.navigation[lang] -%}
+<div class="inner-content">
+
+    <div class="slider-content-box content-box box-shadow">
+        <h2>{{ t["Was sind"] }} <span>{{ t["Offene Werkstätten"] }}?</span></h2>
+        <div class="text">
+            {{ t["Offene Werkstätten sind Orte des Handwerks, der computergesteuerten Fertigungsverfahren und digitalen Technologien, die du mitgestalten und -nutzen kannst. Sie alle eint die Idee, Wissen, Werkzeuge und Maschinen, Technik und Materialien zu teilen. Finde eine Werkstatt in deiner Nähe oder werde Mitglied im Verbund Offener Werkstätten!"] }}
+        </div>
+        <a class="button button-a" href="{{ nav.page_offene_werkstaetten }}">{{ t["Zum Video"] }}</a>
+    </div>
+
+    <div class="home-boxes">
+        <div class="home-box content-box box-shadow">
+            <h2>{{ t["Finde Werkstätten"] }} <span>{{ t["in deiner Nähe"] }}</span></h2>
+            <img src="/img/home/Bilder_Startseite_Suche.png" />
+            <br />
+            <a class="button button-a" href="{{ nav.workshop_search }}">{{ t["Zur Werkstatt-Karte"] }}</a>
+        </div>
+
+        <div class="home-box content-box box-shadow">
+            <h2>{{ t["Werde Mitglied"] }} <span>{{ t["im Verbund"] }}</span></h2>
+            <img src="/img/home/Bilder_Startseite_Mitmachen.png" />
+            <br />
+            <a class="button button-a" href="{{ nav.page_mitmachen }}">{{ t["Mitglied werden"] }}</a>
+        </div>
+    </div>
+
+    <div class="sc"></div>
+
+    <div class="posts-wrapper">
+
+        <h3>{{ t["Blog"] }}</h3>
+
+        <div class="posts">
+            {%- for card in page.cards %}
+            {% include post_card.html card=card %}
+            {%- endfor %}
+        </div>
+
+        <div class="sc"></div>
+
+        <a class="button button-a" href="/blog">{{ t["Zum Blog"] }}</a>
+
+    </div>
+
+</div>

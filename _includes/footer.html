@@ -1,0 +1,43 @@
+<div class="footer-content">
+
+    <div class="left">
+
+        <a target="_blank" title="Anstiftung" href="{{ nav.anstiftung }}">
+            <img alt="Anstiftung" src="/img/grid-layout/anstiftungs-logo-footer.png" />
+        </a>
+
+        <a title="Transparente Zivilgesellschaft" href="{{ nav.transparency_post }}">
+            <img alt="Transparente Zivilgesellschaft" src="/img/grid-layout/logo-transparente_zivilgesellschaft-footer.png" />
+        </a>
+
+    </div>
+
+    <div class="right">
+        <nav>
+            <ul>
+                {%- for item in nav.footer -%}
+                {%- if item.url contains "://" -%}
+                {% include menu_item.html item=item target="_blank" %}
+                {%- else -%}
+                {% include menu_item.html item=item %}
+                {%- endif -%}
+                {%- endfor -%}
+            </ul>
+        </nav>
+
+        <div class="social-icons">
+            <a href="https://www.facebook.com/VerbundOffenerWerkstaetten" target="_blank"><img src="/img/grid-layout/Facebook.png" /></a>
+            <a href="https://www.flickr.com/photos/offene-werkstaetten/" target="_blank"><img src="/img/grid-layout/Flickr.png" /></a>
+            <a href="/feed.rss" target="_blank"><img src="/img/grid-layout/RSS.png" /></a>
+        </div>
+
+        <p class="static-source">
+            {%- if page.edit_path %}
+            <a href="https://github.com/{{ site.repository }}/edit/{{ site.branch }}/{{ page.edit_path }}">Diese Seite bearbeiten</a> ·
+            {%- endif %}
+            <a href="https://github.com/{{ site.repository }}">Quelltext und Inhalte auf GitHub</a>
+        </p>
+
+    </div>
+
+</div>

@@ -1,0 +1,262 @@
+{
+    "de": {
+        "main_a": [
+            {
+                "name": "Blog",
+                "url": "/de/blog"
+            },
+            {
+                "name": "Die Werkstätten",
+                "url": "/de/seite/offene-werkstaetten",
+                "sub": [
+                    {
+                        "name": "Was sind Offene Werkstätten",
+                        "url": "/de/seite/offene-werkstaetten"
+                    },
+                    {
+                        "name": "Werkstatt-Suche",
+                        "url": "/de/werkstatt-suche"
+                    },
+                    {
+                        "name": "Regionale Netzwerke",
+                        "url": "/de/seite/sektionen"
+                    }
+                ]
+            },
+            {
+                "name": "Der Verbund",
+                "url": "/de/seite/unsere-ziele",
+                "sub": [
+                    {
+                        "name": "Über den Verein",
+                        "url": "/de/seite/unsere-ziele"
+                    },
+                    {
+                        "name": "Mitglied werden",
+                        "url": "/de/seite/mitmachen"
+                    },
+                    {
+                        "name": "Projekte",
+                        "url": "/de/seite/wissenschaft-forschung"
+                    },
+                    {
+                        "name": "Friends",
+                        "url": "/de/seite/friends"
+                    },
+                    {
+                        "name": "Team",
+                        "url": "/de/seite/team"
+                    },
+                    {
+                        "name": "Botschafter:innen",
+                        "url": "/de/seite/botschafter-innen"
+                    },
+                    {
+                        "name": "Jobs",
+                        "url": "/de/seite/jobs"
+                    }
+                ]
+            },
+            {
+                "name": "Für Werkstattbetreibende",
+                "url": "/de/seite/werkstatt-kosmos",
+                "sub": [
+                    {
+                        "name": "Praxishilfen",
+                        "url": "/de/seite/praxishilfen"
+                    },
+                    {
+                        "name": "Veranstaltungen",
+                        "url": "/de/seite/veranstaltungen"
+                    },
+                    {
+                        "name": "Werkstatt-Kosmos",
+                        "url": "/de/seite/werkstatt-kosmos"
+                    },
+                    {
+                        "name": "Versicherung",
+                        "url": "/de/seite/versicherung"
+                    },
+                    {
+                        "name": "Förderung",
+                        "url": "/de/seite/foerderung"
+                    },
+                    {
+                        "name": "Werkstatt-Handbuch",
+                        "url": "/de/seite/werkstatt-handbuch"
+                    },
+                    {
+                        "name": "Wanderlaser",
+                        "url": "/de/seite/wanderlaser"
+                    }
+                ]
+            }
+        ],
+        "main_b": [
+            {
+                "name": "Mitglied werden!",
+                "url": "/de/seite/mitmachen"
+            },
+            {
+                "name": "Zum CoWiki",
+                "url": "https://cowiki.de"
+            }
+        ],
+        "footer": [
+            {
+                "name": "Mitglied werden!",
+                "url": "/de/seite/mitmachen"
+            },
+            {
+                "name": "Zum CoWiki",
+                "url": "https://cowiki.de"
+            },
+            {
+                "name": "Kontakt",
+                "url": "/de/seite/kontakt"
+            },
+            {
+                "name": "Impressum, Kodex und Datenschutz",
+                "url": "/de/seite/impressum-datenschutz"
+            }
+        ],
+        "home": "/de",
+        "blog": "/de/blog",
+        "workshop_search": "/de/werkstatt-suche",
+        "transparency_post": "/de/post/vow-ist-transparent",
+        "page_mitmachen": "/de/seite/mitmachen",
+        "page_offene_werkstaetten": "/de/seite/offene-werkstaetten",
+        "page_werkstatt_kosmos": "/de/seite/werkstatt-kosmos",
+        "anstiftung": "https://www.anstiftung.de"
+    },
+    "en": {
+        "main_a": [
+            {
+                "name": "Blog",
+                "url": "/en/blog"
+            },
+            {
+                "name": "the workshops",
+                "url": "/en/page/open-workshops",
+                "sub": [
+                    {
+                        "name": "What are open workshops",
+                        "url": "/en/page/open-workshops"
+                    },
+                    {
+                        "name": "Search workshops",
+                        "url": "/en/workshop-search"
+                    },
+                    {
+                        "name": "regional networks",
+                        "url": "/en/page/sections"
+                    }
+                ]
+            },
+            {
+                "name": "Association",
+                "url": "/en/page/our-goals",
+                "sub": [
+                    {
+                        "name": "about",
+                        "url": "/en/page/our-goals"
+                    },
+                    {
+                        "name": "join",
+                        "url": "/en/page/join"
+                    },
+                    {
+                        "name": "Projects",
+                        "url": "/en/page/projects"
+                    },
+                    {
+                        "name": "Friends",
+                        "url": "/en/page/friends"
+                    },
+                    {
+                        "name": "Team",
+                        "url": "/en/page/team"
+                    },
+                    {
+                        "name": "Botschafter:innen",
+                        "url": "/en/page/botschafter-innen"
+                    },
+                    {
+                        "name": "Jobs",
+                        "url": "/en/page/jobs"
+                    }
+                ]
+            },
+            {
+                "name": "For operators",
+                "url": "/en/page/werkstatt-kosmos",
+                "sub": [
+                    {
+                        "name": "Ressorces",
+                        "url": "/en/page/ressources"
+                    },
+                    {
+                        "name": "Events",
+                        "url": "/en/page/events"
+                    },
+                    {
+                        "name": "Werkstatt-Kosmos",
+                        "url": "/en/page/werkstatt-kosmos"
+                    },
+                    {
+                        "name": "Insurance",
+                        "url": "/en/page/insurance"
+                    },
+                    {
+                        "name": "Förderung",
+                        "url": "/en/page/foerderung"
+                    },
+                    {
+                        "name": "Werkstatt-Handbuch",
+                        "url": "/en/page/werkstatt-handbuch"
+                    },
+                    {
+                        "name": "roaming lasercutter",
+                        "url": "/en/page/roaming lasercutter"
+                    }
+                ]
+            }
+        ],
+        "main_b": [
+            {
+                "name": "membership",
+                "url": "/en/page/join"
+            },
+            {
+                "name": "CoWiki",
+                "url": "https://cowiki.de"
+            }
+        ],
+        "footer": [
+            {
+                "name": "membership",
+                "url": "/en/page/join"
+            },
+            {
+                "name": "CoWiki",
+                "url": "https://cowiki.de"
+            },
+            {
+                "name": "Contact",
+                "url": "/en/page/contact"
+            },
+            {
+                "name": "Impressum, Kodex und Datenschutz",
+                "url": "/en/page/imprint-privacy-policy"
+            }
+        ],
+        "home": "/en",
+        "blog": "/en/blog",
+        "workshop_search": "/en/workshop-search",
+        "transparency_post": "/en/post-english/transparency",
+        "page_mitmachen": "/en/page/join",
+        "page_offene_werkstaetten": "/en/page/offene-werkstaetten",
+        "page_werkstatt_kosmos": "/en/page/werkstatt-kosmos",
+        "anstiftung": "https://www.anstiftung.de/english"
+    }
+}

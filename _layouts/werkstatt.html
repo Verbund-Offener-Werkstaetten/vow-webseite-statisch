@@ -1,0 +1,95 @@
+---
+layout: default
+---
+{%- comment -%} templates/Workshops/detail.php {%- endcomment -%}
+<div id="mapContainer">
+    <div id="map"></div>
+</div>
+
+<div class="content-box centered box-shadow has-image">
+
+    {% include heading.html title=page.title %}
+
+    <img title="{{ page.image_alt_text }}" alt="{{ page.image_alt_text }}" class="detail-image" src="{{ page.image | default: '/img/redesign/avatar/workshop-default.png' }}" />
+
+    <div class="box-right"><div class="address-wrapper">
+        <div class="row"><b>Adresse</b><div class="row-content">
+            {%- if page.additional_address_info != "" %}{{ page.additional_address_info }}<br />{% endif -%}
+            {%- if page.street != "" %}{{ page.street }} {{ page.street_number }}{% endif -%}
+            {%- if page.city != "" %}, {{ page.zip }} {{ page.city }}{% endif -%}
+            {%- if page.country_name %}, {{ page.country_name }}{% endif -%}
+        </div></div>
+
+        <div class="row"><b>E-Mail</b><div class="row-content">{{ page.email | vow_hide_email }}</div></div>
+
+        {%- if page.website != "" %}
+        <div class="row"><b>Website</b><div class="row-content"><a href="{{ page.website }}" target="_blank">{{ page.website }}</a></div></div>
+        {%- endif %}
+
+        {%- if page.social_media.size > 0 %}
+        <div class="row social-media"><b>Social Media</b><div class="row-content">
+            {%- for entry in page.social_media -%}
+            {%- assign icon = entry.name | vow_social_icon -%}
+            <a href="{{ entry.url }}" target="_blank">{% if icon %}<img src="{{ icon }}" alt="{{ entry.name }}">{% else %}{{ entry.name }}{% endif %}</a>
+            {%- endfor -%}
+        </div></div>
+        {%- endif %}
+    </div></div>
+    <div class="sc"></div>
+
+    {%- if page.workshop_categories.size > 0 %}
+    <div class="categories-wrapper"><b>Unsere Werkbereiche</b>
+        {%- for category in page.workshop_categories -%}
+        <a href="/de/werkstatt-suche?categories[]={{ category.name }}" title="Alle Werkst&auml;tten des Werkbereiches &lt;b&gt;{{ category.name | escape }}&lt;/b&gt; anzeigen" class="tooltip-icon"><img src="/img/categories/{{ category.id }}.png" /></a>
+        {%- endfor -%}
+    </div>
+    {%- endif %}
+    <div class="sc"></div>
+
+    {% include tags.html tags=page.tag_list show_heading=true %}
+    <div class="sc"></div>
+
+    <div class="text-wrapper">{{ content }}</div>
+
+    {%- if page.photos.size > 0 %}
+    <h2 class="images-heading">Bilder</h2>
+    <div class="photo-swiper-container swiper">
+        <div class="swiper-wrapper">
+            {%- for photo in page.photos %}
+            <img src="{{ photo.src }}" class="swiper-slide" width="{{ photo.width }}" height="{{ photo.height }}" alt="">
+            {%- endfor %}
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+    <div class="sc"></div>
+    {%- endif %}
+
+    {%- if page.crew_profiles.size > 0 %}
+    <hr /><h3>Unsere Mitmacher:innen:</h3>
+    <div class="associated-objects-swiper-container associated-users-swiper-container swiper"><div class="swiper-wrapper">
+        {%- for p in page.crew_profiles -%}
+        <a class="user-wrapper swiper-slide" href="{{ p.url }}" data-geo-data='null'><span class="swiper-image-wrapper"><img class="swiper-image" src="{{ p.image_thumb_128 | default: '/img/redesign/avatar/user-default.png' }}" /></span><span class="right"><h4>{{ p | vow_username }}</h4><span class="address">{{ p.city }}{% if p.country_name %}{% if p.city != "" %}, {% endif %}{{ p.country_name }}{% endif %}</span>
+            {%- if p.email != "" %}<span class="email">{{ p.email | vow_hide_email: false }}</span>{% endif -%}
+            {%- if p.website != "" %}<span class="website">{{ p.website }}</span>{% endif -%}
+            {%- if p.social_media.size > 0 %}<span class="social-media">{% for entry in p.social_media %}{% assign icon = entry.name | vow_social_icon: "-orange" %}{% if icon %}<img src="{{ icon }}" alt="">{% endif %}{% endfor %}</span>{% endif -%}
+        </span></a>
+        {%- endfor -%}
+    </div><div class="swiper-button-next"></div><div class="swiper-button-prev"></div><div class="swiper-scrollbar"></div></div><div class="sc"></div>
+    {%- endif %}
+
+</div>
+
+<script>
+    window.vowStatic.pageScript = function () {
+        new vow.Map({{ page.map_json }}, 'detail', window.vowStatic.isMobile ? '1' : '');
+        vow.Helper.initTooltip('.tooltip-icon', window.vowStatic.isMobile ? '1' : '');
+        {%- if page.photos.size > 0 %}
+        vow.Helper.initWorkshopDetailPhotoSlider('.photo-swiper-container');
+        {%- endif %}
+        {%- if page.crew_profiles.size > 0 %}
+        vow.Helper.initAssociatedObjectsSlider('.associated-users-swiper-container');
+        {%- endif %}
+    };
+</script>

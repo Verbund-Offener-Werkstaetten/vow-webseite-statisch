@@ -1,0 +1,12 @@
+{%- assign p = page.pagination -%}
+{%- if p -%}
+<div class="pagination">
+{%- if p.first %}<li class="first"><a href="{{ p.first }}">««</a></li>{% endif -%}
+{%- if p.prev %}<li class="prev"><a rel="prev" href="{{ p.prev }}">«</a></li>{% else %}<li class="prev disabled"><a href="" onclick="return false;">«</a></li>{% endif -%}
+{%- for n in p.numbers -%}
+{%- if n.current %}<li class="active"><a href="">{{ n.n }}</a></li>{% else %}<li><a href="{{ n.url }}">{{ n.n }}</a></li>{% endif -%}
+{%- endfor -%}
+{%- if p.next %}<li class="next"><a rel="next" href="{{ p.next }}">»</a></li>{% else %}<li class="next disabled"><a href="" onclick="return false;">»</a></li>{% endif -%}
+{%- if p.last %}<li class="last"><a href="{{ p.last }}">»»</a></li>{% endif -%}
+</div>
+{%- endif -%}

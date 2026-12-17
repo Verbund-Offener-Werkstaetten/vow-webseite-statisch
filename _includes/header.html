@@ -1,0 +1,25 @@
+<a href="{{ nav.home }}" title="Home">
+    <img id="logo" alt="Verbund Offener Werkstätten" src="/img/grid-layout/verbund-offener-werkstaetten-logo.png" height="130" width="" />
+</a>
+
+<a href="javascript:void(0);" class="mobile-menu-btn static-mobile-only"><img src="/img/grid-layout/burger-menu.png" /></a>
+
+<nav class="main-b">
+    <ul>
+        {%- assign alt = page.alt_urls -%}
+        {%- assign de_url = alt.de | default: "/de" -%}
+        {%- assign en_url = alt.en | default: "/en" -%}
+        <li ><a href="{{ de_url }}"{% if de_url == current_url %} class="active"{% endif %}>DE</a></li><li ><a href="{{ en_url }}"{% if en_url == current_url %} class="active"{% endif %}>EN</a></li>
+        {%- for item in nav.main_b -%}
+        {% include menu_item.html item=item %}
+        {%- endfor -%}
+    </ul>
+</nav>
+
+<nav class="main-a">
+    <ul>
+        {%- for item in nav.main_a -%}
+        {% include menu_item.html item=item %}
+        {%- endfor -%}
+    </ul>
+</nav>

@@ -1,0 +1,92 @@
+[
+    {
+        "id": 1,
+        "name": "3D-Druck",
+        "type": "workshops"
+    },
+    {
+        "id": 2,
+        "name": "Biologie/Chemie",
+        "type": "workshops"
+    },
+    {
+        "id": 3,
+        "name": "CNC-Fräse",
+        "type": "workshops"
+    },
+    {
+        "id": 4,
+        "name": "digitale Medien",
+        "type": "workshops"
+    },
+    {
+        "id": 5,
+        "name": "Druckverfahren",
+        "type": "workshops"
+    },
+    {
+        "id": 6,
+        "name": "Elektronik",
+        "type": "workshops"
+    },
+    {
+        "id": 7,
+        "name": "Fahrrad",
+        "type": "workshops"
+    },
+    {
+        "id": 8,
+        "name": "Fotolabor",
+        "type": "workshops"
+    },
+    {
+        "id": 9,
+        "name": "Holz",
+        "type": "workshops"
+    },
+    {
+        "id": 10,
+        "name": "Keramik/Töpfern",
+        "type": "workshops"
+    },
+    {
+        "id": 11,
+        "name": "Kunststoff",
+        "type": "workshops"
+    },
+    {
+        "id": 12,
+        "name": "Laserschneiden",
+        "type": "workshops"
+    },
+    {
+        "id": 13,
+        "name": "Lebensmittel",
+        "type": "workshops"
+    },
+    {
+        "id": 14,
+        "name": "Malerei",
+        "type": "workshops"
+    },
+    {
+        "id": 15,
+        "name": "Metall",
+        "type": "workshops"
+    },
+    {
+        "id": 16,
+        "name": "Programmieren",
+        "type": "workshops"
+    },
+    {
+        "id": 17,
+        "name": "Stein",
+        "type": "workshops"
+    },
+    {
+        "id": 18,
+        "name": "Textil",
+        "type": "workshops"
+    }
+]

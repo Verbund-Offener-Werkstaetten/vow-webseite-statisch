@@ -1,0 +1,9 @@
+{%- if include.tags and include.tags.size > 0 -%}
+<div class="tags-wrapper">
+{%- if include.show_heading %}<b>Tags</b>{% endif -%}
+<ul>
+{%- for tag in include.tags -%}
+<li>{% if tag.active %}<a href="/tag/{{ tag.name | vow_urlencode }}">#{{ tag.name }}</a>{% else %}#{{ tag.name }}{% endif %}</li>
+{%- endfor -%}
+</ul></div>
+{%- endif -%}

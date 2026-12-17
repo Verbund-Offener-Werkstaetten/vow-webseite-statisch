@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- comment -%} templates/Pages/detail.php {%- endcomment -%}
+<div class="{% if page.legacy_content %}legacy-content{% endif %}">
+
+    <div class="white-header box-shadow">
+        {% include heading.html title=page.title %}
+    </div>
+
+    <div class="content-box centered box-shadow">
+        {{ content }}
+    </div>
+
+</div>

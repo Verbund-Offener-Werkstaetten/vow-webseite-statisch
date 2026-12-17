@@ -1,0 +1,61 @@
+title: Verbund Offener Werkstätten
+url: https://offene-werkstaetten.org
+timezone: Europe/Berlin
+lang: de
+
+# GitHub repository used for the "bearbeiten" links on every page
+repository: Verbund-Offener-Werkstaetten/vow-webseite-statisch
+branch: main
+
+# set to true to load the Umami tracking script (AppConfig.useTracking on the old site)
+use_tracking: false
+
+collections:
+  seiten:
+    output: true
+  beitraege:
+    output: true
+  werkstaetten:
+    output: true
+  profile:
+    output: true
+
+# Content was written with CKEditor and may contain "{{" or "{%": never run Liquid on it.
+defaults:
+  - scope: { path: "", type: seiten }
+    values: { layout: seite, render_with_liquid: false }
+  - scope: { path: "", type: beitraege }
+    values: { layout: beitrag, render_with_liquid: false }
+  - scope: { path: "", type: werkstaetten }
+    values: { layout: werkstatt, render_with_liquid: false }
+  - scope: { path: "", type: profile }
+    values: { layout: profil, render_with_liquid: false }
+
+excerpt_separator: ""
+
+# swiper-bundle.css is served from /node_modules like on the old site
+include:
+  - node_modules
+  # AssetCompress bundles start with "_", which Jekyll would skip
+  - _frontend.css
+  - _frontend.js
+  - _frontend_mobile.css
+  - _frontend_mobile.js
+  - _widget-search.css
+  - _widget-search.js
+  - _widget-search_mobile.css
+  - _widget-tag.css
+  - _widget-tag.js
+  - _widget-tag_mobile.css
+
+exclude:
+  - README.md
+  - CONTRIBUTING.md
+  - LICENSE.md
+  - Gemfile
+  - Gemfile.lock
+  - docker-compose.yml
+  - nginx.conf
+  - scripts/
+  - vendor/
+  - .bundle/

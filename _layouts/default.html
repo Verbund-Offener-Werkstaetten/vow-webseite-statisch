@@ -1,0 +1,125 @@
+{%- assign lang = page.lang | default: "de" -%}
+{%- assign t = site.data.strings[lang] -%}
+{%- assign nav = site.data.navigation[lang] -%}
+{%- assign current_url = page.current_url | default: page.url -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+    <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    {%- if page.canonical %}
+    <link rel="canonical" href="{{ page.canonical }}" />
+    {%- endif %}
+    <link rel="alternate" type="application/rss+xml" title="RSS-Feed - {{ site.url }}" href="/feed.rss" />
+    {%- if page.social_media_image %}
+    <meta property="og:image" content="{{ site.url }}{{ page.social_media_image }}" />
+    {%- endif %}
+    <meta name="autor" content="{{ site.title }}">
+    <meta name="language" content="{{ lang }}">
+    <meta name="description" content="{{ site.title }}">
+    <meta name="google-site-verification" content="FIC-U3vmVghiKZNjhVow9MU7RUboXDO2kdlY7VRrwpk">
+    <title>{{ page.title }} | {{ site.title }}</title>
+    <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon" />
+
+    <link rel="stylesheet" href="{{ '/node_modules/swiper/swiper-bundle.css' | vow_asset }}">
+    {%- comment -%}
+      The old site picked _frontend or _frontend_mobile on the server (MobileDetect, then
+      /detects/setIsMobile with width < 768). Here the browser decides before rendering.
+    {%- endcomment %}
+    <script>
+        (function () {
+            var mobile = window.innerWidth < 768;
+            window.vowStatic = { isMobile: mobile };
+            document.documentElement.className += mobile ? ' is-mobile' : ' is-desktop';
+            document.write('<link rel="stylesheet" href="' + (mobile ? '{{ "/cache/_frontend_mobile.css" | vow_asset }}' : '{{ "/cache/_frontend.css" | vow_asset }}') + '">');
+        })();
+    </script>
+    <noscript><link rel="stylesheet" href="{{ '/cache/_frontend.css' | vow_asset }}"></noscript>
+    <link rel="stylesheet" href="{{ '/assets/vow-static.css' | vow_asset }}">
+
+    <script type="text/javascript">
+        if(!window.vow) { vow = window.vow = {}; }
+    </script>
+
+    <script async src="https://cdn.eye-able.com/configs/offene-werkstaetten.org.js"></script>
+    <script async src="https://cdn.eye-able.com/public/js/eyeAble.js"></script>
+</head>
+
+<body class="{{ page.body_class }}">
+
+    <div class="site-overlay static-mobile-only"></div>
+    <nav class="pushy pushy-right static-mobile-only" data-menu-btn-selector=".mobile-menu-btn" data-container-selector="#wrapper">
+        <div class="pushy-content"></div>
+    </nav>
+
+    <div id="wrapper">
+
+        <header>
+            {%- if page.flash %}
+            <div id="flashMessage" class="success">
+    {{ page.flash }}<a class="closer" title="Schließen" href="javascript:void(0);">x</a></div>
+            {%- endif %}
+            {% include header.html %}
+        </header>
+
+        {%- if page.show_slider %}
+        <div id="slider">
+            <div class="slide">
+                <img src="/img/home/neonbrand--v9Z6-uJxk4-unsplash.png" />
+            </div>
+        </div>
+        {%- endif %}
+
+        <div id="content">
+            {{ content }}
+        </div>
+
+        {% include newsletter.html %}
+
+        <div id="footer-top"></div>
+
+        <footer>
+            {% include footer.html %}
+        </footer>
+
+    </div>
+
+    <script>
+        // drop the markup variant that does not apply (see .static-mobile-only in vow-static.css)
+        (function () {
+            var remove = document.querySelectorAll(window.vowStatic.isMobile ? '.static-desktop-only' : '.static-mobile-only');
+            for (var i = 0; i < remove.length; i++) { remove[i].parentNode.removeChild(remove[i]); }
+            if (window.vowStatic.isMobile) {
+                var logo = document.getElementById('logo');
+                if (logo) { logo.src = '/img/grid-layout/verbund-offener-werkstaetten-logo-mobile.png'; logo.removeAttribute('height'); }
+            }
+            document.write('<script src="' + (window.vowStatic.isMobile ? '{{ "/cache/_frontend_mobile.js" | vow_asset }}' : '{{ "/cache/_frontend.js" | vow_asset }}') + '"><\/script>');
+        })();
+    </script>
+    <script src="{{ '/assets/vow-static.js' | vow_asset }}"></script>
+    <script>
+        $(document).ready(function() {
+            vow.Helper.init();
+            if (window.vowStatic.isMobile) {
+                vow.Helper.initMobile();
+            } else {
+                vow.Helper.initMenu();
+            }
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            if (window.vowStatic.pageScript) { window.vowStatic.pageScript(); }
+        });
+    </script>
+
+    {%- if site.use_tracking %}
+    <script defer src="https://umami.kolle.dev/script.js" data-website-id="f9e83265-cd48-4532-a730-cf9c6be34d66"></script>
+    {%- endif %}
+
+    <div id="scroll-to-top">
+        <a href="javascript:void(0);"><i class="fas fa-circle-up"></i></a>
+    </div>
+
+</body>
+</html>

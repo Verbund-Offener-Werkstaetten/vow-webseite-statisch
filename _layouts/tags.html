@@ -1,0 +1,13 @@
+---
+layout: default
+---
+{%- comment -%} templates/Tags/all.php {%- endcomment -%}
+<div class="white-header">
+    <h1>Tags ({{ page.tag_count }})</h1>
+</div>
+
+<div class="content-box centered box-shadow">
+
+    {% for letter in page.letters %}<div class="letter">{{ letter.letter }}</div><div class="tags">{% for tag in letter.tags %}<a href="{{ tag.url }}" class="{{ tag.class }}">{{ tag.name }}</a>{% endfor %}</div><div class="sc"></div>{% endfor %}
+
+</div>

@@ -1,0 +1,29 @@
+{%- assign c = include.card -%}
+<a class="post-box box-shadow {{ c.blog_url }}" href="{{ c.url }}">
+
+    <span class="image">
+        {%- if c.image_thumb %}
+        <img alt="{{ c.image_alt_text | escape }}" title="{{ c.image_alt_text | escape }}" class="post-image" src="{{ c.image_thumb }}" />
+        {%- endif %}
+        <span class="blog">
+            {{ c.blog_name }}
+        </span>
+    </span>
+
+    <span class="content">
+
+        <span class="heading">{{ c.title }}</span>
+
+        <span class="meta">
+            {{ c.meta }}
+        </span>
+
+        <span class="text">
+            {{ c.excerpt }}
+        </span>
+
+          <img src="/img/grid-layout/arrow.svg" class="arrow" />
+
+    </span>
+
+</a>

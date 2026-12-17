@@ -1,0 +1,65 @@
+---
+layout: default
+---
+{%- comment -%} templates/Workshops/search.php + templates/element/workshopSearch.php {%- endcomment -%}
+{%- assign lang = page.lang | default: "de" -%}
+{%- assign t = site.data.strings[lang] -%}
+{%- assign nav = site.data.navigation[lang] -%}
+<div class="white-header">
+
+  <h1 class="static-desktop-only">{{ t["Werkstatt-Suche"] }}</h1>
+
+  <div class="flash-message-box"></div>
+
+  <div class="mobile-filter-box static-mobile-only">
+      <a href="javascript:void(0);" class="button-city filter-toggle">{{ t["Wo?"] }}</a>
+      <a href="javascript:void(0);" class="button-categories filter-toggle">{{ t["Was?"] }}</a>
+      <a href="javascript:void(0);" class="button-map map-list-toggle active"></a>
+      <a href="javascript:void(0);" class="button-list map-list-toggle"></a>
+  </div>
+
+      <div class="box filter">
+        <div class="input text"><label for="workshopSearchCity">{{ t["Wo?"] }}</label><input type="text" name="workshopSearchCity" id="workshopSearchCity" placeholder="{{ t['PLZ oder Ort eintragen'] }}" value=""></div>        <div class="input select"><label for="workshopSearchCategories1">{{ t["Was?"] }}</label><select name="workshopSearchCategories1" id="workshopSearchCategories1" class="categories-dropdown"><option value="">{{ t["Werkbereiche auswählen"] }}</option>{% for c in page.categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></div>      </div>
+
+      <input type="hidden" name="categories" id="categories" value="{{ page.categories_json | escape }}"><input type="hidden" name="preselectedCategoryIds" id="preselectedCategoryIds" value="[]">
+      <script>
+          // ?categories[]=Holz preselects categories (CategoriesTable::getPreselectedCategoryIds)
+          (function () {
+              var names = [];
+              new URLSearchParams(window.location.search).forEach(function (value, key) {
+                  if (key === 'categories[]' || /^categories\[\d*\]$/.test(key)) { names.push(value); }
+              });
+              var categories = JSON.parse(document.getElementById('categories').value);
+              var ids = Object.keys(categories).filter(function (id) { return names.indexOf(categories[id]) !== -1; });
+              document.getElementById('preselectedCategoryIds').value = JSON.stringify(ids.map(Number));
+          })();
+      </script>
+      <div class="filtered-elements"></div>
+
+</div>
+
+<div id="mapContainer" class="search">
+    <div id="map"></div>
+    <a href="javascript:void(0);" id="workshops-wrapper-toggle"></a>
+    <div id="workshops-wrapper"></div>
+</div>
+<div id="mapFooter">
+    <div id="is-club-member-wrapper">
+        <div class="input checkbox"><input type="hidden" name="workshopSearchIsClubMember" value="0"><label for="workshopSearchIsClubMember"><input type="checkbox" name="workshopSearchIsClubMember" value="1" id="workshopSearchIsClubMember">{{ t["Nur Mitgliedswerkstätten im VOW anzeigen."] }}</label></div><a href="javascript:void(0);" class="tooltip-icon is-club-member-tooltip" title="{{ t.club_member_info | escape }}">
+    <img src="/img/redesign/info.png" />
+</a>
+    </div>
+    <div id="counter-wrapper">
+    </div>
+</div>
+
+<div style="text-align:center;">
+    <a class="button button-a" href="{{ nav.page_werkstatt_kosmos }}">{{ t["Werkstatt eintragen"] }}</a>
+</div>
+
+<script>
+    window.vowStatic.pageScript = function () {
+        new vow.Map({{ page.map_json }}, 'search', window.vowStatic.isMobile ? '1' : '');
+        vow.Helper.initTooltip('.tooltip-icon', window.vowStatic.isMobile ? '1' : '');
+    };
+</script>

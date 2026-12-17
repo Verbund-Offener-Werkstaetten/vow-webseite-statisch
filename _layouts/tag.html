@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{%- comment -%} templates/Tags/detail.php {%- endcomment -%}
+<div class="white-header">
+    <h1>{{ page.tag }}</h1>
+</div>
+<div class="content-box centered box-shadow">
+    <iframe class="widget" height="800" width="100%" style="border:none;" src="/widgets/tag?tags[]={{ page.tag }}" ></iframe>
+</div>

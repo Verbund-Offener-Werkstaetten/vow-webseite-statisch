@@ -1,0 +1,27 @@
+[
+    {
+        "code": "DE",
+        "name_de": "Deutschland",
+        "name_en": "Germany"
+    },
+    {
+        "code": "AT",
+        "name_de": "Österreich",
+        "name_en": "Austria"
+    },
+    {
+        "code": "CH",
+        "name_de": "Schweiz",
+        "name_en": "Switzerland"
+    },
+    {
+        "code": "NL",
+        "name_de": "Niederlande",
+        "name_en": "Netherlands"
+    },
+    {
+        "code": "FR",
+        "name_de": "Frankreich",
+        "name_en": "France"
+    }
+]

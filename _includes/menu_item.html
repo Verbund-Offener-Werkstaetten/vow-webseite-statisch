@@ -1,0 +1,10 @@
+{%- comment -%} MyHtmlHelper::createMenuEntry {%- endcomment -%}
+<li ><a href="{{ include.item.url }}"{% if include.item.url == current_url %} class="active"{% endif %}{% if include.target %} target="{{ include.target }}"{% endif %}>{{ include.item.name }}</a>
+{%- if include.item.sub -%}
+<ul>
+{%- for sub in include.item.sub -%}
+<li ><a href="{{ sub.url }}"{% if sub.url == current_url %} class="active"{% endif %}>{{ sub.name }}</a></li>
+{%- endfor -%}
+</ul>
+{%- endif -%}
+</li>

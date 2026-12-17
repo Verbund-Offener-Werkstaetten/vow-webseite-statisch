@@ -1,0 +1,73 @@
+---
+layout: default
+---
+{%- comment -%} templates/Users/public_profile.php {%- endcomment -%}
+<div class="content-box centered box-shadow">
+
+<div class="box-left">
+    <img class="detail-image" src="{{ page.image | default: '/img/redesign/avatar/user-default.png' }}" />
+
+    {%- if page.website != "" or page.email != "" %}
+    <h3>Mehr zu mir gibt's hier:</h3>
+    {%- endif %}
+
+    {%- if page.website != "" %}
+    <div class="row"><div class="row-content"><a href="{{ page.website }}" target="_blank">{{ page.website }}</a></div></div>
+    {%- endif %}
+
+    <div class="row"><div class="row-content">{{ page.email | vow_hide_email }}</div></div>
+
+    {%- if page.social_media.size > 0 %}
+    <div class="row social-media"><div class="row-content">
+        {%- for entry in page.social_media -%}
+        {%- assign icon = entry.name | vow_social_icon: "-orange" -%}
+        <a href="{{ entry.url }}" target="_blank">{% if icon %}<img src="{{ icon }}" alt="{{ entry.name }}">{% else %}{{ entry.name }}{% endif %}</a>
+        {%- endfor -%}
+    </div></div>
+    {%- endif %}
+</div>
+
+<div class="box-right">
+    {%- assign username = page | vow_username %}
+    {% include heading.html title=username %}
+
+    <div class="address">{{ page.city }}{% if page.country_name %}{% if page.city != "" %}, {% endif %}{{ page.country_name }}{% endif %}</div>
+
+    {% include tags.html tags=page.tag_list show_heading=false %}
+    <div class="sc"></div>
+
+    {%- if page.user_categories.size > 0 %}
+    <div class="categories-wrapper">
+        <h3>Kenntnisse</h3>
+        {%- for category in page.user_categories %}<img src="/img/categories/{{ category.id }}.png" title="{{ category.name }}" alt="">{% endfor %}
+    </div>
+    {%- endif %}
+
+    {{ content }}
+</div>
+<div class="sc"></div>
+
+{%- if page.active_workshops.size > 0 %}
+<hr />
+<h3>Hier bin ich aktiv:</h3>
+<div class="associated-objects-swiper-container associated-workshops-swiper-container swiper">
+    <div class="swiper-wrapper">
+        {%- for w in page.active_workshops -%}
+        <a class="swiper-slide" href="{{ w.url }}"><span class="swiper-image-wrapper"><img title="{{ w.image_alt_text }}" alt="{{ w.image_alt_text }}" class="swiper-image" src="{{ w.image | default: '/img/redesign/avatar/workshop-default.png' }}" /></span><span class="right"><h4>{{ w.title }}</h4><span class="address">{% if w.street != "" %}{{ w.street }} {{ w.street_number }}{% endif %}{% if w.city != "" %}, {{ w.zip }} {{ w.city }}{% endif %}</span>
+            {%- if w.categories.size > 0 %}<span class="categories">{% for category in w.categories %}<img src="/img/categories/{{ category.id }}.png" title="{{ category.name | escape }}" />{% endfor %}</span>{% endif -%}
+        </span></a>
+        {%- endfor -%}
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-scrollbar"></div>
+</div>
+<div class="sc"></div>
+<script>
+    window.vowStatic.pageScript = function () {
+        vow.Helper.initAssociatedObjectsSlider('.associated-workshops-swiper-container');
+    };
+</script>
+{%- endif %}
+
+</div>

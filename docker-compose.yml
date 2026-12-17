@@ -1,0 +1,25 @@
+# Local preview: docker compose up --build, then open http://localhost:8114
+services:
+  build:
+    image: ruby:3.3
+    working_dir: /site
+    volumes:
+      - ./:/site
+      - bundle:/usr/local/bundle
+    environment:
+      - JEKYLL_ENV=production
+    command: sh -c "bundle install --quiet && bundle exec jekyll build --trace"
+
+  web:
+    image: nginx:1.27-alpine
+    depends_on:
+      build:
+        condition: service_completed_successfully
+    ports:
+      - "8114:80"
+    volumes:
+      - ./_site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  bundle:

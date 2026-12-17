@@ -1,0 +1,14 @@
+/* markup that only exists for one of the two layouts (old server-side isMobile switch) */
+html.is-mobile .static-desktop-only,
+html.is-desktop .static-mobile-only {
+    display: none !important;
+}
+
+footer .static-source {
+    clear: both;
+    font-size: 13px;
+    margin-top: 10px;
+}
+footer .static-source a {
+    color: inherit;
+}
