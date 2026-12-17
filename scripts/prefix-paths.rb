@@ -16,10 +16,16 @@ ATTR = /\b(href|src|action|poster|data-src|data-href)=(["'])\/#{SKIP}/
 SRCSET = %r{\b(srcset)=(["'])([^"']*)\2}
 CSS_URL = /url\(\s*(["']?)\/#{SKIP}/
 
+# Quoted strings in JavaScript (bundles, inline scripts and JSON in pages) that start with one of
+# the site's own top-level folders or pages, e.g. '/img/redesign/map-pin.png' or "/werkstatt/"+url
+TOP = Dir.children(dir).reject { |e| e.start_with?(".") }.map { |e| e.sub(/\.html\z/, "") }.uniq
+QUOTED = /(["'])\/(#{TOP.map { |e| Regexp.escape(e) }.join("|")})(?=[\/"'?#\\])/
+
 count = 0
-Dir.glob(File.join(dir, "**", "*.{html,css}")).each do |file|
+Dir.glob(File.join(dir, "**", "*.{html,css,js}")).each do |file|
   text = File.read(file, encoding: "UTF-8")
   out = text.gsub(CSS_URL) { "url(#{$1}#{base}/" }
+  out = out.gsub(QUOTED) { "#{$1}#{base}/#{$2}" } unless file.end_with?(".css")
   if file.end_with?(".html")
     out = out.gsub(ATTR) { "#{$1}=#{$2}#{base}/" }
     out = out.gsub(SRCSET) do
