@@ -37,16 +37,16 @@ excerpt_separator: ""
 include:
   - node_modules
   # AssetCompress bundles start with "_", which Jekyll would skip
-  - _frontend.css
-  - _frontend.js
-  - _frontend_mobile.css
-  - _frontend_mobile.js
-  - _widget-search.css
-  - _widget-search.js
-  - _widget-search_mobile.css
-  - _widget-tag.css
-  - _widget-tag.js
-  - _widget-tag_mobile.css
+  - cache/_frontend.css
+  - cache/_frontend.js
+  - cache/_frontend_mobile.css
+  - cache/_frontend_mobile.js
+  - cache/_widget-search.css
+  - cache/_widget-search.js
+  - cache/_widget-search_mobile.css
+  - cache/_widget-tag.css
+  - cache/_widget-tag.js
+  - cache/_widget-tag_mobile.css
 
 exclude:
   - README.md

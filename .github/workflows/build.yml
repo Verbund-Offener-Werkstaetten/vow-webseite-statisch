@@ -37,6 +37,9 @@ jobs:
       - name: Prefix links with the Pages base path
         if: steps.pages.outputs.base_path != ''
         run: ruby scripts/prefix-paths.rb _site "${{ steps.pages.outputs.base_path }}"
+      # Pages has no server-side redirects: turn the fixed ones from nginx.conf into pages
+      - name: Redirect pages from nginx.conf
+        run: ruby scripts/nginx-redirects.rb nginx.conf _site "${{ steps.pages.outputs.base_path }}"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
