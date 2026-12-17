@@ -10,9 +10,11 @@ dir, base = ARGV
 abort "usage: prefix-paths.rb <site-dir> <base-path>" unless dir && base&.start_with?("/")
 base = base.chomp("/")
 
-ATTR = %r{\b(href|src|action|poster|data-src|data-href)=(["'])/(?!/)}
+# skip protocol-relative URLs and paths that already carry the base (from Jekyll's baseurl)
+SKIP = "(?!/|#{Regexp.escape(base[1..])}/)"
+ATTR = /\b(href|src|action|poster|data-src|data-href)=(["'])\/#{SKIP}/
 SRCSET = %r{\b(srcset)=(["'])([^"']*)\2}
-CSS_URL = %r{url\(\s*(["']?)/(?!/)}
+CSS_URL = /url\(\s*(["']?)\/#{SKIP}/
 
 count = 0
 Dir.glob(File.join(dir, "**", "*.{html,css}")).each do |file|
@@ -22,7 +24,7 @@ Dir.glob(File.join(dir, "**", "*.{html,css}")).each do |file|
     out = out.gsub(ATTR) { "#{$1}=#{$2}#{base}/" }
     out = out.gsub(SRCSET) do
       attr, q, val = $1, $2, $3
-      "#{attr}=#{q}#{val.gsub(%r{(^|,\s*)/(?!/)}) { "#{$1}#{base}/" }}#{q}"
+      "#{attr}=#{q}#{val.gsub(/(^|,\s*)\/#{SKIP}/) { "#{$1}#{base}/" }}#{q}"
     end
   end
   next if out == text

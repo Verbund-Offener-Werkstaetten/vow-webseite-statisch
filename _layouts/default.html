@@ -91,7 +91,7 @@
             for (var i = 0; i < remove.length; i++) { remove[i].parentNode.removeChild(remove[i]); }
             if (window.vowStatic.isMobile) {
                 var logo = document.getElementById('logo');
-                if (logo) { logo.src = '/img/grid-layout/verbund-offener-werkstaetten-logo-mobile.png'; logo.removeAttribute('height'); }
+                if (logo) { logo.src = '{{ "/img/grid-layout/verbund-offener-werkstaetten-logo-mobile.png" | vow_asset }}'; logo.removeAttribute('height'); }
             }
             document.write('<script src="' + (window.vowStatic.isMobile ? '{{ "/cache/_frontend_mobile.js" | vow_asset }}' : '{{ "/cache/_frontend.js" | vow_asset }}') + '"><\/script>');
         })();

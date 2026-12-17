@@ -29,7 +29,8 @@ jobs:
           bundler-cache: true
       - id: pages
         uses: actions/configure-pages@v5
-      - run: bundle exec jekyll build
+      # baseurl only feeds the vow_asset filter (asset URLs written from JavaScript)
+      - run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
       # GitHub Pages serves a project site under /<repo>/; templates and content use

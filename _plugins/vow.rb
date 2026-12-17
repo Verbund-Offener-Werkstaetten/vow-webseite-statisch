@@ -477,7 +477,10 @@ module Vow
     def vow_asset(path)
       site = @context.registers[:site]
       file = File.join(site.source, path.to_s.split("?").first)
-      File.file?(file) ? "#{path}?#{File.mtime(file).to_i}" : path
+      url = File.file?(file) ? "#{path}?#{File.mtime(file).to_i}" : path.to_s
+      # baseurl is set when the site is served from a sub path (GitHub Pages project site);
+      # these URLs end up in JavaScript strings that scripts/prefix-paths.rb cannot see
+      url.start_with?("/") && !url.start_with?("//") ? "#{site.baseurl.to_s.chomp("/")}#{url}" : url
     end
 
     def vow_urlencode(value)
