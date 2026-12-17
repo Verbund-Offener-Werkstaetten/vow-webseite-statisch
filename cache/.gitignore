@@ -1,2 +1,4 @@
-*
-!.gitignore
+# AssetCompress output from the old site. The static site serves the frontend and widget
+# bundles (see include: in _config.yml) and the map images; the admin/base bundles are unused.
+_admin.*
+_base.*
